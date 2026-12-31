@@ -46,6 +46,8 @@
 
 من [صفحة الإصدارات](https://github.com/AhmadMansy/nabdtech/releases/latest): ملف `.apk` لأندرويد 8 فأحدث، وملف `.msi` لويندوز. أما macOS وLinux فيمكنك البناء من المصدر كما في [README الإنجليزي](README.md#build-it-yourself)، ولم تُختبر هذه النسخ بعد.
 
+وهناك إضافة لمتصفح كروم (الإصدار 122 فأحدث) تفتح نبض التقنية في تبويب عند الضغط على أيقونتها، بالأخبار والقارئ والموجز والمتابعة والذكاء الاصطناعي نفسها، وتتحقق من الأخبار وتنبّهك حتى وهي مغلقة. ليست في متجر كروم: ابنها بالأمر `./gradlew :chromeExtension:extension`، ثم افتح `chrome://extensions` وفعّل **وضع المطوّر** واختر **تحميل إضافة غير مُجمّعة** ومجلد `chromeExtension/build/extension`.
+
 ## الترخيص
 
 [MIT + NO CLAUDE (MITNC-1.0)](LICENSE) © 2026 أحمد منسي ([سنابل](https://sanabelapps.com)). لخط IBM Plex Sans Arabic [ترخيصه الخاص](FONT-LICENSE.txt)، والمقالات ملك لناشريها.

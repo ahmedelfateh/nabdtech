@@ -12,6 +12,7 @@ kotlin {
     }
     sourceSets {
         commonMain.dependencies {
+            api(project(":core"))
             api(compose.runtime); api(compose.foundation); api(compose.material3); api(compose.ui)
             implementation(compose.components.resources)
             implementation("org.jetbrains.compose.material:material-icons-extended:1.7.3")

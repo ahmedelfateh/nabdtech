@@ -4,6 +4,8 @@
 
 Describe your interests under Following, and the optional AI moves matching stories up in News and Today. Strong matches carry a small star. The filter sheet still offers the plain "Top stories" order. Stories are rated only while the app is open, and nothing changes unless you write something there.
 
+New: a Chrome extension that opens NabdTech in a tab, built from the same engine (now in the `core` module). It checks for news in the background and shows alerts as notifications and a count on its icon. It is installed unpacked from a source build. See the README.
+
 ```
 <ar>
 صف اهتماماتك بكلماتك في صفحة المتابعة، فيرفع الذكاء الاصطناعي الاختياري الأخبار التي توافقها.

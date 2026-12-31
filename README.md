@@ -57,6 +57,7 @@ Get the latest files from [Releases](https://github.com/AhmadMansy/nabdtech/rele
 - **Android 8 or later:** open the `.apk` on your phone and allow the installation.
 - **Windows:** run the `.msi`. It isn't code-signed yet, so Windows may ask you to confirm.
 - **macOS and Linux:** [build it from source](#build-it-yourself). These builds haven't been tested yet.
+- **Chrome 122 or later:** [build the extension](#build-it-yourself) and load it unpacked. Clicking its icon opens NabdTech in a tab. It isn't in the Chrome Web Store, and other Chromium browsers haven't been tested yet.
 
 ## Build it yourself
 
@@ -66,10 +67,15 @@ You need JDK 21 and, for Android, the Android SDK.
 ./gradlew :desktopApp:run                 # run on this computer
 ./gradlew :androidApp:assembleRelease     # Android APK
 ./gradlew :desktopApp:packageMsi          # Windows installer (packageDmg on macOS, packageDeb on Linux)
+./gradlew :chromeExtension:extension      # browser extension, in chromeExtension/build/extension
 ```
 
+To install the extension, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and choose `chromeExtension/build/extension`. Click the NabdTech icon in the toolbar to open it in a tab, or to bring that tab forward if it's already open. After you rebuild, click the reload button on the extension's card.
+
+The extension has the same feeds, reader, Today, Following, sources, AI and backup as the desktop app. It also checks for news while Chrome is open, even with NabdTech closed, and shows new matches as notifications and a count on its icon. Backups move between the extension and the apps.
+
 ```sh
-./gradlew :shared:jvmTest                 # quick tests, no network
+./gradlew :core:jvmTest :core:jsNodeTest :shared:jvmTest   # quick tests, no network (the engine tests also run as JavaScript)
 NABD_LIVE=1 ./gradlew :shared:jvmTest     # also checks the real feeds
 NABD_STORE=1 ./gradlew :shared:jvmTest    # redraws the pictures on this page
 ```
@@ -78,20 +84,22 @@ Without a `keystore.properties` file, release builds are signed with your own de
 
 ## How it's built
 
-Kotlin Multiplatform and Compose Multiplatform, with almost everything in one shared module.
+Kotlin Multiplatform and Compose Multiplatform. The news engine has no UI and is shared by the apps and the browser extension.
 
 | Path | What's there |
 |---|---|
-| `shared/` | The app itself: `Repo.kt` holds data and refreshing, `Stories.kt` groups coverage, `Extractor.kt` cleans articles, `Ai.kt` talks to AI models, `Sources.kt` lists the default feeds |
+| `core/` | The engine, for the JVM, Android and JavaScript: `Repo.kt` holds data and refreshing, `Stories.kt` groups coverage, `Extractor.kt` cleans articles, `Ai.kt` talks to AI models, `Sources.kt` lists the default feeds |
+| `shared/` | The Compose app on top of it: screens, theme and the pictures for the store |
 | `androidApp/` | Android storage, notifications, background checks and the on-device model |
 | `desktopApp/` | Desktop window, tray and storage |
+| `chromeExtension/` | The browser extension, in Kotlin/JS: a page drawn with plain HTML in the app's colours and fonts, and a background worker for checks, notifications and the icon's count |
 | `store/` | Google Play listing and pictures |
 
-**API keys** are encrypted with the Android Keystore on phones and with your Windows account on Windows. On macOS and Linux they sit in a file only your user account can read. Backups never include them.
+**API keys** are encrypted with the Android Keystore on phones and with your Windows account on Windows. On macOS and Linux they sit in a file only your user account can read. In the browser extension they are kept, unencrypted, in the extension's storage in your browser profile. Backups never include them.
 
 ## Contributing
 
-Bug reports, new sources and pull requests are welcome. Please run the quick tests first. For a new default source, add one line to `Sources.kt` and check it with `NABD_LIVE=1`.
+Bug reports, new sources and pull requests are welcome. Please run the quick tests first. For a new default source, add one line to `core/.../Sources.kt` and check it with `NABD_LIVE=1`.
 
 ## License
 

@@ -1,7 +1,7 @@
 package app.nabd
 
 import io.ktor.client.HttpClient
-import io.ktor.client.engine.okhttp.OkHttp
+import io.ktor.client.HttpClientConfig
 import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.plugins.timeout
 import io.ktor.client.request.*
@@ -9,7 +9,7 @@ import io.ktor.client.statement.bodyAsText
 import io.ktor.http.*
 
 object Net {
-    val client = HttpClient(OkHttp) { install(HttpTimeout) { requestTimeoutMillis = 25_000; connectTimeoutMillis = 12_000 }; expectSuccess = false }
+    val client = httpClient { install(HttpTimeout) { requestTimeoutMillis = 25_000; connectTimeoutMillis = 12_000 }; expectSuccess = false }
     private const val UA = "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Mobile Safari/537.36 NabdReader/1.0"
 
     suspend fun get(url: String): String {
@@ -27,4 +27,7 @@ object Net {
         return r.status.value to r.bodyAsText()
     }
 }
+/** OkHttp on the JVM and Android, the browser's own fetch in the extension. */
+internal expect fun httpClient(config: HttpClientConfig<*>.() -> Unit): HttpClient
+
 class HttpError(val code: Int) : Exception("HTTP $code")

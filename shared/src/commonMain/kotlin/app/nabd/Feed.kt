@@ -32,21 +32,12 @@ import kotlinx.coroutines.withContext
 import kotlin.math.absoluteValue
 
 /** Feed choices. Held above the screens so they survive opening an article. */
-class FeedState {
-    var topic by mutableStateOf<String?>(null); var sort by mutableStateOf("top"); var lang by mutableStateOf("all"); var unread by mutableStateOf(false)
-    var group by mutableStateOf("none"); var source by mutableStateOf<String?>(null); var query by mutableStateOf(""); var searching by mutableStateOf(false)
+class FeedState : StoryFilter {
+    override var topic by mutableStateOf<String?>(null); override var sort by mutableStateOf("top"); override var lang by mutableStateOf("all"); override var unread by mutableStateOf(false)
+    var group by mutableStateOf("none"); override var source by mutableStateOf<String?>(null); override var query by mutableStateOf(""); var searching by mutableStateOf(false)
     val grid = LazyStaggeredGridState(); var card by mutableStateOf(0)
-    // Stories stay put after being read until the filters change or new ones arrive
-    var keep by mutableStateOf(emptySet<String>())
+    override var keep by mutableStateOf(emptySet<String>())
     val filters get() = listOf(lang != "all", unread, group != "none", source != null).count { it }
-}
-
-fun filterStories(st: State, f: FeedState, now: Long): List<Story> {
-    val s = st.settings; val on = st.sources.filter { it.enabled }.map { it.id }.toSet(); val q = f.query.trim()
-    val list = st.articles.filter { a -> (a.sourceId in on) && (f.lang == "all" || a.lang == f.lang) && (f.source == null || a.sourceId == f.source) &&
-        (q.isEmpty() || a.title.contains(q, true) || a.excerpt.contains(q, true) || a.sourceName.contains(q, true) || (st.cards["${a.id}:${s.lang}"]?.title?.contains(q, true) == true)) && s.muted.none { matchesKeyword(a, it) } }
-    val out = stories(list, now, s, if (st.personal && f.sort != "covered") st.ratings else emptyMap()).filter { x -> (f.topic == null || x.all.any { f.topic in it.topics }) && (!f.unread || x.all.none { it.read } || x.lead.id in f.keep) }
-    return if (f.sort == "new") out.sortedByDescending { it.all.first().published } else out.sortedByDescending { it.score }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)

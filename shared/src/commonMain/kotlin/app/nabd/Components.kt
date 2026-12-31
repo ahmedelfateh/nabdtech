@@ -162,4 +162,3 @@ private val BEAT = floatArrayOf(0f, 0f, 0f, -.12f, 0f, 0f, .15f, -1f, .7f, 0f, 0
         }
     }
 }
-fun textFor(s: State, a: Article, lang: String): CardText = (if (a.lang != lang && s.settings.autoTranslate) s.cards["${a.id}:$lang"] else null) ?: CardText(a.title, a.excerpt)

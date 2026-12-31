@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_name__",
+  "short_name": "NabdTech",
+  "description": "__MSG_description__",
+  "version": "@VERSION@",
+  "default_locale": "en",
+  "minimum_chrome_version": "122",
+  "icons": { "16": "icons/nabd.png", "32": "icons/nabd.png", "48": "icons/nabd.png", "128": "icons/nabd.png" },
+  "action": { "default_title": "__MSG_name__", "default_icon": { "16": "icons/nabd.png", "32": "icons/nabd.png" } },
+  "background": { "service_worker": "nabd.js" },
+  "permissions": ["storage", "unlimitedStorage", "alarms", "notifications"],
+  "host_permissions": ["<all_urls>"]
+}

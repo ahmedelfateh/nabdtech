@@ -191,7 +191,7 @@ class Repo(val platform: Platform) {
         ready(); if (!_state.value.personal) return
         rateLock.withLock {
             val st = _state.value; val mine = st.settings.interests; val now = platform.now(); if (!st.personal) return
-            val need = filterStories(st, FeedState().apply { sort = "covered" }, now).filter { now - it.all.first().published < 3 * DAY }.take(if (ai.onDevice) 24 else 120)
+            val need = filterStories(st, Filter(sort = "covered"), now).filter { now - it.all.first().published < 3 * DAY }.take(if (ai.onDevice) 24 else 120)
                 .filter { s -> s.all.none { it.read || it.id in st.ratings } }.map { it.lead }
             if (need.isEmpty()) return
             _state.update { it.copy(rating = true) }

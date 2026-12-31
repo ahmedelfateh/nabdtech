@@ -7,8 +7,8 @@ class EngineTest {
 
     @Test fun dates() {
         val want = 1798009200000L // 2026-12-23T07:00:00Z
-        listOf("Wed, 23 Dec 2026 07:00:00 +0000", "Wed, 23 Dec 2026 02:00:00 -0500", "Wed, 23 Dec 2026 02:00:00 EST", "23 Dec 2026 07:00 +0000", "2026-12-23T07:00:00Z", "2026-12-23T10:00:00.257+03:00").forEach { assertEquals(java.time.Instant.parse("2026-12-23T07:00:00Z").toEpochMilli(), Dates.parse(it), it) }
-        assertNull(Dates.parse("yesterday")); assertTrue(want > 0)
+        listOf("Wed, 23 Dec 2026 07:00:00 +0000", "Wed, 23 Dec 2026 02:00:00 -0500", "Wed, 23 Dec 2026 02:00:00 EST", "23 Dec 2026 07:00 +0000", "2026-12-23T07:00:00Z", "2026-12-23T10:00:00.257+03:00").forEach { assertEquals(want, Dates.parse(it), it) }
+        assertNull(Dates.parse("yesterday"))
     }
     @Test fun rss() {
         val f = FeedParser.parse("""<?xml version="1.0"?><rss xmlns:media="http://search.yahoo.com/mrss/" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>T</title><item><title><![CDATA[A &amp; B]]></title><link>https://e.com/a?utm_source=x</link><description>&lt;p&gt;Hello &lt;b&gt;you&lt;/b&gt;&lt;/p&gt;</description><media:thumbnail url="https://e.com/i.jpg"/><pubDate>Wed, 23 Dec 2026 07:00:00 GMT</pubDate></item></channel></rss>""", "https://e.com/feed")
